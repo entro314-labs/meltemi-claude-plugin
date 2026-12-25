@@ -47,10 +47,16 @@ one they mean, ask which.
 ## 5. Tell the person
 
 - Show the text you wrote.
-- Say the draft is in Meltemi for them to review and send. It is kept in the app only: it does
-  not appear in the Drafts folder on their mail server or on their other devices.
-- No tool changes a saved draft, and `revert_action` cannot remove one. If they want changes,
-  save a new draft and say the earlier one is still in Meltemi.
+- Say the draft is in Meltemi for them to review and send. Do not promise that it is on their
+  other devices: it is only when they keep that account's drafts on the mail server too.
+- If you have `open_in_meltemi`, offer to open the draft there. Call it only when they want to see
+  it.
+- If they want changes and you have `update_draft`, change the same draft: pass its `draftId`, the
+  `revision` from the last answer and only what changes. On a `CONFLICT` read it with `get_draft`
+  and keep what they wrote. A draft they have open, or wrote themselves, is refused: tell them what
+  you would change.
+- Without `update_draft` (Meltemi 1.2 and older), save a new draft and say the earlier one is still
+  in Meltemi. `revert_action` never removes a draft.
 
 ## 6. Sending, only when asked
 
@@ -70,7 +76,11 @@ Use `send_message` only when the person explicitly asked you to send this messag
 5. If they decline, the result says `cancelled`. Leave it.
 6. If the call returns `CONFIRMATION_REQUIRED`, this connection cannot ask them. Save a draft
    and tell them to send it from Meltemi.
-7. With no connected account (only the demo mailbox) the call fails and nothing is sent.
-8. A sent message cannot be undone. A result with `delivered: true` means it went out, also
-   when it carries a `warning`; never send it again. If the call returns an error, report it and
-   do not retry unless the person asks.
+7. If it returns `CONFIRMATION_PENDING`, or says the approval is given in the Meltemi app, ask them
+   to approve it there, then repeat the call unchanged.
+8. Where `send_message` takes a `requestId`, pass a new UUID for each message. If the answer to a
+   send got lost, make the same call with the same id: a message that went out is not sent twice.
+9. With no connected account (only the demo mailbox) the call fails and nothing is sent.
+10. A sent message cannot be undone. A result with `delivered: true` means it went out, also
+    when it carries a `warning`; never send it again. If the call returns an error, report it and
+    do not retry unless the person asks.

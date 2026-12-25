@@ -47,8 +47,12 @@ that. Anywhere else, set the plugin option **meltemi-mcp location** to the path 
 
 Keep Meltemi running while you work. Reads come straight from the local store. Changes to a
 conversation (archive, trash, stars, labels, read state, snooze) are queued there, and the running
-app delivers them to your mail server. Drafts stay in the app. A send or an invitation answer goes
-out straight away, after your approval where one is needed.
+app delivers them to your mail server. Drafts stay in the app; in versions after Meltemi 1.2 they are
+also saved on your mail server for the accounts where you turned that on. A send or an invitation
+answer goes out straight away, after your approval where one is needed.
+
+After an update of Meltemi, open the app once: until then the tools answer that the mail store has to
+be updated first.
 
 ### Platforms
 
@@ -80,15 +84,17 @@ Ask for what you need:
 What Claude may do is decided in Meltemi, not in the plugin. Each scope is a switch in
 **Settings → Agents**, and switching one off applies to the next call.
 
-| Scope      | Default | Covers                                                                         |
-| ---------- | ------- | ------------------------------------------------------------------------------ |
-| `read`     | on      | mailbox overview, whole conversations, search, folders                         |
-| `triage`   | on      | archive, trash, star, colour flags, labels, mark read or unread, undo          |
-| `snooze`   | on      | snoozing conversations                                                         |
-| `draft`    | on      | saving drafts in Meltemi (they stay in the app, not on your mail server)       |
-| `calendar` | on      | reading your schedule, creating events, answering invites                      |
-| `people`   | **off** | other people's availability and shared correspondents (Meltemi 0.9 and later) |
-| `send`     | **off** | sending mail in your name                                                      |
+| Scope      | Default | Covers                                                                                                      |
+| ---------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `read`     | on      | mailbox overview, whole conversations, search, folders; what you have open \*                               |
+| `triage`   | on      | archive, trash, star, colour flags, labels, mark read or unread, undo; proposing a cleanup you decide on \* |
+| `snooze`   | on      | snoozing conversations                                                                                      |
+| `draft`    | on      | saving drafts; reading drafts, yours included, and changing the ones an agent wrote \*                      |
+| `calendar` | on      | reading your schedule, creating events, answering invites                                                   |
+| `people`   | **off** | other people's availability and shared correspondents (Meltemi 0.9 and later)                               |
+| `send`     | **off** | sending mail in your name                                                                                   |
+
+\* In versions after Meltemi 1.2.
 
 With `send` on, a message goes out without asking only when all three hold: every recipient is someone
 you have sent mail to before, Claude has sent fewer messages in the last hour than the hourly limit,
@@ -105,6 +111,15 @@ or by Claude when you ask, before or after the change has reached your mail serv
 a saved draft and an invitation answer cannot be reverted.
 
 Accounts set to "AI off" in **Settings → AI** are never shown to Claude.
+
+Versions after Meltemi 1.2 add, all in **Settings → Agents**:
+
+- **What outside agents can see**: all your mail, or only the accounts, folders and labels you choose.
+  Spam and Trash stay hidden until you turn them on.
+- **Sign-in codes**: one-time codes and sign-in links are hidden from Claude. One switch, off by
+  default, shows them to the programs on this computer, this plugin among them; every use is recorded.
+- **Always ask before an agent sends**: every message, and every invitation answer sent by mail, then
+  waits for your yes in the Meltemi app.
 
 ## Data
 
