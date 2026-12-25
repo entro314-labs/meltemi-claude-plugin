@@ -13,7 +13,7 @@ you did so each step can be put back.
 1. `get_snapshot` gives the accounts, the count in each folder and the top inbox conversations
    (20 unless you pass `inboxLimit`, up to 200).
 2. `list_messages` lists one folder, newest first: `folder` is `inbox` (the default), `sent`,
-   `archive`, `trash` or a custom folder; `sinceMs` and `untilMs` bound it in time; `limit` is 50
+   `archive`, `trash` or a custom folder (Spam and Trash may be closed to you); `sinceMs` and `untilMs` bound it in time; `limit` is 50
    unless set, up to 200. For "what came in the last hour", set `sinceMs` to an hour ago.
 3. `search_messages` finds conversations by words, sender or subject.
 
@@ -54,7 +54,11 @@ every id next to the subject of its conversation until the person is done.
 `archive_thread` and `trash_thread` run freely up to an hourly allowance, 20 unless the person
 changed it in Settings → Agents. Past it, Meltemi asks the person to confirm each further call.
 
-- Before a clear-out bigger than that, tell the person it will ask them from that point on.
+- If you have `propose_cleanup` (versions after Meltemi 1.2), use it for more than a few
+  conversations: pass up to 100 `threadIds`, `move` (`archive` or `trash`) and a short `reason`.
+  Meltemi opens the list and the person decides on each. You move nothing, so say what you
+  proposed, not that it was done. `shown: false` says why the list did not open.
+- Without it, before a clear-out bigger than the allowance, tell the person it will ask them from that point on.
 - If a call returns `CONFIRMATION_REQUIRED`, stop there. Say how far you got and that the rest
   needs their approval or can be done in Meltemi. Do not try to get round the allowance.
 

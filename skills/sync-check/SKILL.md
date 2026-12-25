@@ -36,7 +36,8 @@ the app is closed they wait in a queue; they are not lost, and they are not on t
 - It gives counts. It does not say which conversations or which changes are waiting.
 - The queue holds every change waiting on this computer, including ones the person made by hand
   in the app, so a number above zero may come from their own changes.
-- A draft saved with `save_draft` stays in Meltemi and is never in this queue.
+- A draft saved with `save_draft` is never in this queue, also when the person keeps an account's
+  drafts on the mail server.
 - A message sent with `send_message` goes out during that call. Its own result said whether it
   was delivered.
 

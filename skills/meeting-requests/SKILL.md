@@ -58,6 +58,8 @@ or `declined`.
   or when the hourly send limit is used up. They see the event's title, time and organizer.
 - If the call returns `CONFIRMATION_REQUIRED`, this connection cannot ask them. Tell them to
   answer the invitation in Meltemi.
+- If it returns `CONFIRMATION_PENDING`, or says the approval is given in the Meltemi app, ask them
+  to approve it there, then repeat the call unchanged.
 - `comment` is a short note for the organizer. It travels only with a mailed answer.
 - This sends the accept or decline alone. A reply in words is a separate draft: follow the
   `draft-a-reply` skill.

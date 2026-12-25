@@ -15,6 +15,8 @@ All notable changes to the Meltemi plugin for Claude are documented here. The fo
 - The README and the `meltemi` skill cover the new settings: which mail agents can see, hidden
   sign-in codes and links, approval of every send in the app, and what to do after an update of
   Meltemi.
+- `inbox-triage` proposes a large clear-out for the person to decide on, and `meeting-requests` waits
+  for an approval given in the app.
 
 ### Changed
 
